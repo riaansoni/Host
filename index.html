@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riaan [Last name] | Learning how job shops handle RFQs</title>
+<meta name="description" content="Riaan [Last name], a young founder in India, is learning how job shops handle quote requests and building a small tool for the gaps.">
+<meta name="author" content="Riaan [Last name]">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#1f5f8b">
+<link rel="canonical" href="[your site URL]/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231f5f8b'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-size='40' font-weight='700' text-anchor='middle' fill='white'%3ER%3C/text%3E%3C/svg%3E">
+
+<!-- Link previews (LinkedIn, WhatsApp, Slack, iMessage) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Riaan [Last name]">
+<meta property="og:title" content="Riaan [Last name] | Learning how job shops handle RFQs">
+<meta property="og:description" content="A young founder in India learning how job shops handle quote requests. Talking with owners and estimators, not selling anything yet.">
+<meta property="og:url" content="[your site URL]/">
+<meta property="og:image" content="[your site URL]/preview.jpg">
+<meta property="og:image:alt" content="Riaan [Last name]">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Riaan [Last name] | Learning how job shops handle RFQs">
+<meta name="twitter:description" content="A young founder in India learning how job shops handle quote requests.">
+<meta name="twitter:image" content="[your site URL]/preview.jpg">
+
+<!-- Structured data: tells search engines who this page is about -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Riaan [Last name]",
+  "jobTitle": "Founder",
+  "description": "Founder learning how job shops handle quote requests and building tools for the gaps.",
+  "url": "[your site URL]/",
+  "image": "[your site URL]/photo.jpg",
+  "sameAs": ["[LinkedIn URL]"],
+  "address": { "@type": "PostalAddress", "addressLocality": "[City]", "addressCountry": "IN" },
+  "knowsAbout": ["RFQ handling", "quote follow-up", "job shops"]
+}
+</script>
+
+<!--
+  BEFORE YOU PUBLISH: replace every [BRACKETED] item below and delete the
+  highlight (class="ph") once it's filled in.
+    [Last name]  [City]  [your email]  [LinkedIn URL]  [video link]
+    [your site URL]  (the head of this file uses it in several places; no trailing slash,
+                      e.g. https://yourname.github.io  or https://yourname.com)
+    Also in the head: replace [Last name], [City] and [LinkedIn URL] inside the
+    JSON-LD block, and add preview.jpg (1200x630) next to this file.
+  Photo: save a square photo as photo.jpg next to this file, then replace the
+  <div class="photo"> block with:  <img class="photo" src="photo.jpg" alt="Riaan [Last name]">
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  /* Direction: the page reads like the title block on a part print.
+     Plain, checkable facts first. Cool paper, ink, one steel-blue accent. */
+  :root {
+    --bg: #f4f6f7;
+    --panel: #ffffff;
+    --fg: #14202b;
+    --muted: #4d5b67;
+    --line: #c5ced5;
+    --accent: #1f5f8b;
+    --accent-ink: #ffffff;
+    --mark: #fff2b8;
+
+    --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f1820;
+      --panel: #16222c;
+      --fg: #e6ecf0;
+      --muted: #9fb0bc;
+      --line: #2c3c49;
+      --accent: #7bb8dc;
+      --accent-ink: #0f1820;
+      --mark: #4a4220;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0f1820;
+    --panel: #16222c;
+    --fg: #e6ecf0;
+    --muted: #9fb0bc;
+    --line: #2c3c49;
+    --accent: #7bb8dc;
+    --accent-ink: #0f1820;
+    --mark: #4a4220;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--body);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    padding-left: max(18px, env(safe-area-inset-left, 0px));
+    padding-right: max(18px, env(safe-area-inset-right, 0px));
+    padding-block: 2.5rem 3rem;
+  }
+  .wrap { max-width: 44rem; margin: 0 auto; }
+
+  /* top: identity */
+  .intro { display: flex; gap: 1.5rem; align-items: flex-start; }
+  .intro > div { min-width: 0; }
+  .photo {
+    flex: none;
+    width: 6.5rem; height: 6.5rem;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    object-fit: cover;
+    display: grid; place-items: center;
+    font-family: var(--display); font-weight: 700; font-size: 2.25rem;
+    color: var(--accent);
+  }
+  .name {
+    font-family: var(--mono); font-size: .8rem; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--muted); margin: 0 0 .5rem;
+  }
+  h1 {
+    font-family: var(--display); font-weight: 700;
+    font-size: clamp(1.75rem, 5.2vw, 2.5rem); line-height: 1.12;
+    letter-spacing: -.01em; margin: 0 0 .75rem; text-wrap: balance;
+  }
+  .lede { margin: 0; color: var(--muted); max-width: 36rem; }
+
+  /* title block */
+  .block {
+    margin: 2rem 0 0;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .block div { padding: .7rem .9rem; border-top: 1px solid var(--line); min-width: 0; overflow-wrap: anywhere; }
+  .block div:nth-child(-n+2) { border-top: 0; }
+  .block div:nth-child(odd) { border-right: 1px solid var(--line); }
+  .block div:last-child:nth-child(odd) { grid-column: 1 / -1; border-right: 0; }
+  .block dt {
+    font-family: var(--mono); font-size: .68rem; letter-spacing: .09em;
+    text-transform: uppercase; color: var(--muted); margin: 0 0 .15rem;
+  }
+  .block dd { margin: 0; font-size: .98rem; font-weight: 500; }
+
+  /* sections */
+  section { margin-top: 2.75rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+  h2 {
+    font-family: var(--display); font-weight: 600; font-size: 1.3rem;
+    margin: 0 0 .75rem; letter-spacing: -.005em;
+  }
+  p { margin: 0 0 1rem; max-width: 40rem; }
+  ul { margin: 0 0 1rem; padding-left: 1.2rem; max-width: 40rem; }
+  li { margin-bottom: .5rem; }
+  li::marker { color: var(--accent); }
+
+  .faq details { border-top: 1px solid var(--line); max-width: 40rem; }
+  .faq details:last-of-type { border-bottom: 1px solid var(--line); }
+  .faq summary {
+    cursor: pointer; list-style: none; padding: .9rem 2rem .9rem 0; position: relative;
+    font-weight: 600; line-height: 1.4;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after {
+    content: "+"; position: absolute; right: .25rem; top: .75rem;
+    font-family: var(--mono); font-size: 1.25rem; color: var(--accent);
+  }
+  .faq details[open] summary::after { content: "\2212"; }
+  .faq summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .faq details p { margin: 0 0 1rem; color: var(--muted); }
+
+  a { color: var(--accent); text-underline-offset: .18em; }
+  a:focus-visible, .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .btn {
+    display: inline-block; text-decoration: none; font-weight: 600;
+    padding: .7rem 1.1rem; border: 2px solid var(--accent);
+    color: var(--accent); background: transparent; border-radius: 2px;
+  }
+  .btn:hover { background: var(--accent); color: var(--accent-ink); }
+  .note { font-size: .9rem; color: var(--muted); margin-top: .6rem; }
+
+  .ph { background: var(--mark); padding: 0 .2em; border-radius: 2px; }
+  footer {
+    margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid var(--line);
+    font-family: var(--mono); font-size: .74rem; letter-spacing: .04em; color: var(--muted);
+  }
+
+  @media (max-width: 520px) {
+    body { font-size: 1rem; padding-block: 1.5rem 2.5rem; }
+    .intro { flex-direction: column; gap: 1rem; }
+    .photo { width: 5.5rem; height: 5.5rem; }
+    .block { grid-template-columns: 1fr; }
+    .block div { border-right: 0 !important; border-top: 1px solid var(--line) !important; }
+    .block div:first-child { border-top: 0 !important; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .btn { transition: background-color .15s ease, color .15s ease; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <header class="intro">
+    <!-- Replace this block with your photo (see note at the top of the file) -->
+    <div class="photo" aria-hidden="true">R</div>
+    <div>
+      <p class="name">Riaan <span class="ph">[Last name]</span></p>
+      <h1>I'm learning how job shops handle quote requests.</h1>
+      <p class="lede">I'm a young founder in <span class="ph">[City]</span>, India. I'm talking with shop owners and estimators, and building a small tool for the parts of quoting that slip through.</p>
+    </div>
+  </header>
+
+  <dl class="block" aria-label="About this page">
+    <div><dt>Prepared by</dt><dd>Riaan <span class="ph">[Last name]</span></dd></div>
+    <div><dt>Location</dt><dd><span class="ph">[City]</span>, India</dd></div>
+    <div><dt>Status</dt><dd>Learning. No clients yet.</dd></div>
+    <div><dt>Contact</dt><dd><span class="ph">[your email]</span></dd></div>
+    <div><dt>Rev</dt><dd>A, December 2026</dd></div>
+  </dl>
+
+  <section>
+    <h2>What I'm doing</h2>
+    <p>Quote requests arrive by email, web form or phone. From the outside it looks like some wait too long and some quotes never get a follow-up. I want to find out whether that's true, and how shops actually deal with it.</p>
+    <p>The tool I'm exploring does three things:</p>
+    <ul>
+      <li>Logs every quote request in one place.</li>
+      <li>Flags the ones nobody has answered.</li>
+      <li>Drafts follow-ups for a person to approve before anything is sent.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>What I'm not doing</h2>
+    <ul>
+      <li>I'm not pitching software that prices your jobs. Pricing is your call.</li>
+      <li>I'm not asking you to switch systems. It works with the inbox and spreadsheets you already use.</li>
+      <li>I'm not asking for access to anything before we've talked.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>How I'd handle your data</h2>
+    <ul>
+      <li>Your accounts and data stay yours, including if we stop working together.</li>
+      <li>Nothing goes to your customers until a person on your team approves it.</li>
+      <li>Your drawings stay under your customer NDAs. I'd ask before any tool touches them.</li>
+      <li>I'm based in India, so I won't handle export-controlled data. If any of your work is controlled, I'll ask early and keep clear of it.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>See it</h2>
+    <p>A 90-second walkthrough on a made-up shop. All names and data in it are fake.</p>
+    <a class="btn" href="#" ><span class="ph">[video link]</span> Watch the walkthrough</a>
+    <p class="note">Opens on another site.</p>
+  </section>
+
+  <section class="faq">
+    <h2>FAQ</h2>
+
+    <details>
+      <summary>Why is a student in India asking me this?</summary>
+      <p>I'm building this and would rather learn from people who do the work than guess. I'm new, and I say so.</p>
+    </details>
+    <details>
+      <summary>Are you selling something?</summary>
+      <p>Not today. If something turns out to be worth building, I'd offer a small pilot to one or two shops, with price and terms agreed in writing before it starts.</p>
+    </details>
+    <details>
+      <summary>Do you have clients?</summary>
+      <p>Not yet. That's why I'm asking questions first.</p>
+    </details>
+    <details>
+      <summary>What do you want from me?</summary>
+      <p>Ten minutes, or a one-line reply to this: who handles incoming quote requests at your shop?</p>
+    </details>
+    <details>
+      <summary>Would you need access to my email or systems?</summary>
+      <p>Not before we've talked. If we ever ran a pilot, you'd set up and own the accounts, you'd decide what's connected, and you could remove access at any time.</p>
+    </details>
+    <details>
+      <summary>Would it send emails to my customers by itself?</summary>
+      <p>No. It drafts a follow-up, and a person on your team approves it before anything goes out.</p>
+    </details>
+    <details>
+      <summary>What would it cost?</summary>
+      <p>Talking costs nothing. If a pilot makes sense, price and terms are agreed in writing before anything starts.</p>
+    </details>
+    <details>
+      <summary>Do you work with defense or export-controlled jobs?</summary>
+      <p>No. I'm based in India, so I stay clear of export-controlled data. If any of your work is controlled, I'd ask early and keep it out of scope.</p>
+    </details>
+  </section>
+
+  <section>
+    <h2>Contact</h2>
+    <p>Email: <span class="ph">[your email]</span><br>
+       LinkedIn: <a href="#"><span class="ph">[LinkedIn URL]</span></a></p>
+    <p class="note">If you'd rather not hear from me, reply "no" to any email and I'll stop.</p>
+  </section>
+
+  <section id="privacy">
+    <h2>Privacy</h2>
+    <p>I'm Riaan <span class="ph">[Last name]</span>, in <span class="ph">[City]</span>, India. This explains what I do with your details.</p>
+    <ul>
+      <li><strong>What I keep.</strong> If you reply to me or write to me, I keep your name, email address, company and our conversation, so I can follow up and remember what I've learned.</li>
+      <li><strong>Where I got your details.</strong> If I wrote to you first, I found your business contact details on your company's website, on LinkedIn or in a public business directory.</li>
+      <li><strong>Why.</strong> To ask about how your shop handles quote requests. That's the only reason.</li>
+      <li><strong>Sharing.</strong> I don't sell or share your details. I use ordinary email and spreadsheet tools to keep them, and those tools store them for me.</li>
+      <li><strong>How long.</strong> If you tell me to stop, I delete your details and don't contact you again. Otherwise I review and clear my notes about once a year.</li>
+      <li><strong>Your choices.</strong> Email me to see what I hold, correct it or delete it. Replying "no" to any of my emails is enough to make me stop.</li>
+      <li><strong>This website.</strong> It has no cookies, no analytics and no forms. It loads its fonts from Google Fonts, so Google receives your IP address when the page loads.</li>
+    </ul>
+    <p class="note">Contact: <span class="ph">[your email]</span>. Last updated December 2026.</p>
+  </section>
+
+  <footer>
+    Riaan <span class="ph">[Last name]</span> / <span class="ph">[City]</span>, India / Updated December 2026 / <a href="#privacy">Privacy</a>
+  </footer>
+
+</main>
+</body>
+</html>
